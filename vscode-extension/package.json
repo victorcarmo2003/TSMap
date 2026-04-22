@@ -1,0 +1,94 @@
+{
+  "name": "tsmap-vscode",
+  "displayName": "TSMap — RobloxTS Instance Sync",
+  "description": "Sincroniza a árvore de Descendants do Roblox Studio com tipagens TypeScript (roblox-ts).",
+  "version": "1.0.0",
+  "publisher": "tsmap",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "icon": "assets/icon.png",
+  "activationEvents": [
+    "workspaceContains:**/tsconfig.json",
+    "onCommand:tsmap.start",
+    "onCommand:tsmap.stop"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tsmap.start",
+        "title": "TSMap: Start Server",
+        "icon": "$(play)"
+      },
+      {
+        "command": "tsmap.stop",
+        "title": "TSMap: Stop Server",
+        "icon": "$(stop)"
+      },
+      {
+        "command": "tsmap.showOutput",
+        "title": "TSMap: Show Output Log"
+      },
+      {
+        "command": "tsmap.changePort",
+        "title": "TSMap: Change Port"
+      }
+    ],
+    "configuration": {
+      "title": "TSMap",
+      "properties": {
+        "tsmap.port": {
+          "type": "number",
+          "default": 3000,
+          "description": "Porta local do servidor HTTP que escuta o Roblox Studio."
+        },
+        "tsmap.outputPath": {
+          "type": "string",
+          "default": "src/types/game.d.ts",
+          "description": "Caminho relativo (a partir da raiz do workspace) onde o arquivo de tipagens será gerado."
+        },
+        "tsmap.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Inicia o servidor TSMap automaticamente ao abrir o workspace."
+        },
+        "tsmap.generationMode": {
+          "type": "string",
+          "enum": ["tree", "flat"],
+          "default": "tree",
+          "description": "Modo de geração dos tipos: 'tree' mantém a hierarquia inline, 'flat' gera sub-interfaces individuais reutilizando estruturas iguais."
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "tsmap.start",
+          "group": "navigation",
+          "when": "!tsmap.serverRunning"
+        },
+        {
+          "command": "tsmap.stop",
+          "group": "navigation",
+          "when": "tsmap.serverRunning"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.1",
+    "typescript": "^6.0.3"
+  }
+}
